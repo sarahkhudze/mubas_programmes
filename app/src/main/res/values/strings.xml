@@ -14,29 +14,77 @@
   ~ limitations under the License.
   -->
 <resources>
-    <string name="app_name">Courses</string>
-    <string name="architecture">Architecture</string>
-    <string name="automotive">Automotive</string>
-    <string name="biology">Biology</string>
-    <string name="crafts">Crafts</string>
-    <string name="business">Business</string>
-    <string name="culinary">Culinary</string>
-    <string name="design">Design</string>
-    <string name="ecology">Ecology</string>
-    <string name="engineering">Engineering</string>
-    <string name="fashion">Fashion</string>
-    <string name="finance">Finance</string>
-    <string name="film">Film</string>
-    <string name="gaming">Gaming</string>
-    <string name="geology">Geology</string>
-    <string name="drawing">Drawing</string>
-    <string name="history">History</string>
-    <string name="journalism">Journalism</string>
-    <string name="law">Law</string>
-    <string name="lifestyle">Lifestyle</string>
-    <string name="music">Music</string>
-    <string name="painting">Painting</string>
-    <string name="photography">Photography</string>
-    <string name="physics">physics</string>
-    <string name="tech">Tech</string>
+    <string name="app_name">MUBAS Programmes</string>
+
+    <!-- Schools (as on MUBAS site) -->
+    <string name="school_engineering">School of Engineering</string>
+    <string name="school_science_tech">School of Science and Technology</string>
+    <string name="school_business">School of Business and Economic Sciences</string>
+    <string name="school_education_comm">School of Education, Communication and Media Studies</string>
+    <string name="school_built">School of Built Environment</string>
+
+    <!-- - School of Engineering (sample of UG programmes listed) - -->
+    <string name="p_automobile_eng">Bachelor of Automobile Engineering (Hons)</string>
+    <string name="p_biomedical_eng">Bachelor of Biomedical Engineering (Hons)</string>
+    <string name="p_civil_eng">Bachelor of Civil Engineering (Hons)</string>
+    <string name="p_electrical_electronics_eng">Bachelor of Electrical &amp; Electronics Engineering (Hons)</string>
+    <string name="p_ece_eng">Bachelor of Electronics &amp; Computer Engineering (Hons)</string>
+    <string name="p_elect_telecom_eng">Bachelor of Electronics &amp; Telecommunication Engineering (Hons)</string>
+    <string name="p_energy_eng">Bachelor of Energy Engineering</string>
+    <string name="p_geological_eng">Bachelor of Geological Engineering (Hons)</string>
+    <string name="p_industrial_eng">Bachelor of Industrial Engineering (Hons)</string>
+    <string name="p_mechanical_eng">Bachelor of Mechanical Engineering (Hons)</string>
+    <string name="p_metallurgy_minerals">Bachelor of Metallurgy &amp; Mineral Processing Engineering (Hons)</string>
+    <string name="p_mining_eng">Bachelor of Mining Engineering (Hons)</string>
+    <string name="p_petroleum_eng">Bachelor of Petroleum Engineering (Hons)</string>
+
+    <!-- - School of Science & Technology - -->
+    <string name="p_cybersecurity">Bachelor of Science in Cybersecurity</string>
+    <string name="p_environmental_health">Bachelor of Science in Environmental Health</string>
+    <string name="p_env_mgmt_tech">Bachelor of Science in Environmental Management &amp; Technology</string>
+    <string name="p_food_science">Bachelor of Science in Food Science &amp; Technology</string>
+    <string name="p_industrial_physics">Bachelor of Science in Industrial &amp; Environmental Physics</string>
+    <string name="p_ind_lab_tech">Bachelor of Science in Industrial Laboratory Technology</string>
+    <string name="p_it">Bachelor of Science in Information Technology</string>
+    <string name="p_mis">Bachelor of Science in Management Information Systems</string>
+    <string name="p_math_ed_math_comp">BSc Mathematical Sciences Education (Mathematics &amp; Computing)</string>
+    <string name="p_math_ed_math_stats">BSc Mathematical Sciences Education (Mathematics &amp; Statistics)</string>
+    <string name="p_math_ed_stats_comp">BSc Mathematical Sciences Education (Statistics &amp; Computing)</string>
+    <string name="p_os_h">Bachelor of Science in Occupational Safety and Health</string>
+    <string name="p_software_eng">Bachelor of Science in Software Engineering</string>
+    <string name="p_data_science">Bachelor of Science in Data Science</string>
+
+    <!--  School of Business & Economic Sciences -->
+    <string name="p_accountancy">Bachelor of Accountancy</string>
+    <string name="p_bba_generic">Bachelor of Business Administration (Generic)</string>
+    <string name="p_bba_marketing">Bachelor of Business Administration (Marketing)</string>
+    <string name="p_commerce_banking_finance">Bachelor of Commerce (Banking &amp; Finance)</string>
+    <string name="p_commerce_entrepreneurship">Bachelor of Commerce (Entrepreneurship)</string>
+    <string name="p_commerce_taxation">Bachelor of Commerce (Taxation)</string>
+    <string name="p_commerce_tourism">Bachelor of Commerce (Tourism Management)</string>
+    <string name="p_commerce_internal_audit">Bachelor of Commerce in Internal Auditing</string>
+    <string name="p_insurance_risk_mgmt">Bachelor of Insurance Risk Management</string>
+    <string name="p_procurement_logistics">Bachelor of Procurement &amp; Logistics Management</string>
+    <string name="p_llb">Bachelor of Laws (Honours)</string>
+
+    <!-- School of Education, Communication & Media Studies  -->
+    <string name="p_ba_business_comm">Bachelor of Arts in Business Communication</string>
+    <string name="p_ba_digital_journalism">Bachelor of Arts in Digital Journalism</string>
+    <string name="p_ba_journalism">Bachelor of Arts in Journalism</string>
+    <string name="p_ba_public_relations">Bachelor of Arts in Public Relations</string>
+    <string name="p_ba_social_behavior_change_comm">Bachelor of Arts in Social &amp; Behaviour Change Communication</string>
+    <string name="p_bed_business_comp">Bachelor of Education (Business &amp; Computer Studies)</string>
+    <string name="p_btech_edu_science">Bachelor of Technical Education (Science)</string>
+    <string name="p_btech_edu_tech">Bachelor of Technical Education (Technology) Honours</string>
+    <string name="p_mvte">Master of Vocational &amp; Technical Education (postgrad)</string>
+
+    <!-- - School of Built Environment - -->
+    <string name="p_bsc_arch_studies">Bachelor of Science in Architectural Studies</string>
+    <string name="p_bsc_land_economy">Bachelor of Science in Land Economy (Hons)</string>
+    <string name="p_bsc_land_survey">Bachelor of Science in Land Surveying (Hons)</string>
+    <string name="p_bsc_quantity_survey">Bachelor of Science in Quantity Surveying (Hons)</string>
+    <string name="p_bsc_real_estate">Bachelor of Science in Real Estate</string>
+    <string name="p_bsc_urban_regional">Bachelor of Science in Urban &amp; Regional Planning (Hons)</string>
+
 </resources>
+

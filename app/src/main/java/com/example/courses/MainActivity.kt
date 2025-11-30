@@ -20,24 +20,30 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -49,6 +55,9 @@ import androidx.compose.ui.unit.dp
 import com.example.courses.data.DataSource
 import com.example.courses.model.Topic
 import com.example.courses.ui.theme.CoursesTheme
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,19 +65,120 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             CoursesTheme {
-                // A surface container using the 'background' color from the theme
                 Surface(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .statusBarsPadding(),
+                    modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    TopicGrid(
-                        modifier = Modifier.padding(
-                            start = dimensionResource(R.dimen.padding_small),
-                            top = dimensionResource(R.dimen.padding_small),
-                            end = dimensionResource(R.dimen.padding_small),
+                    var selectedSchool by remember { mutableStateOf<Topic?>(null) }
+
+                    if (selectedSchool == null) {
+                        SchoolSelectionScreen(
+                            onSchoolClick = { school ->
+                                selectedSchool = school
+                            }
                         )
+                    } else {
+                        ProgrammeScreen(
+                            school = selectedSchool!!,
+                            onBack = { selectedSchool = null }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SchoolSelectionScreen(
+    onSchoolClick: (Topic) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(top = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Logo + Title Card
+        Card(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            shape = MaterialTheme.shapes.medium,
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.mubas_logo),
+                    contentDescription = "MUBAS Logo",
+                    modifier = Modifier
+                        .size(120.dp)
+                        .padding(bottom = 12.dp),
+                    contentScale = ContentScale.Fit
+                )
+                Text(
+                    text = "Programmes Offered at MUBAS",
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+        }
+
+        // School Grid
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        ) {
+            items(DataSource.schools) { school ->
+                SchoolCard(school) {
+                    onSchoolClick(school)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SchoolCard(school: Topic, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .clickable { onClick() }
+    ) {
+        Row {
+            Box {
+                Image(
+                    painter = painterResource(id = school.imageRes),
+                    contentDescription = null,
+                    modifier = Modifier.size(width = 68.dp, height = 68.dp),
+                    contentScale = ContentScale.Crop
+                )
+            }
+            Column {
+                Text(
+                    text = stringResource(id = school.name),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(
+                        start = dimensionResource(R.dimen.padding_medium),
+                        top = dimensionResource(R.dimen.padding_medium),
+                        end = dimensionResource(R.dimen.padding_medium),
+                        bottom = dimensionResource(R.dimen.padding_small)
+                    )
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_grain),
+                        contentDescription = null,
+                        modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_medium))
+                    )
+                    Text(
+                        text = "${school.availableCourses} programmes",
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_small))
                     )
                 }
             }
@@ -77,19 +187,46 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun TopicGrid(modifier: Modifier = Modifier) {
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
-        modifier = modifier
-    ) {
-        items(DataSource.topics) { topic ->
-            TopicCard(topic)
+fun ProgrammeScreen(school: Topic, onBack: () -> Unit) {
+    val programmes = DataSource.schoolToProgrammesMap[school.name] ?: emptyList()
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        TextButton(
+            onClick = onBack,
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.ArrowBack,
+                contentDescription = "Back"
+            )
+
+            Spacer(Modifier.size(8.dp))
+
+            Text("Back to Schools")
+        }
+
+        Text(
+            text = stringResource(id = school.name),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.padding(16.dp)
+        )
+
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        ) {
+            items(programmes) { programme ->
+                TopicCard(programme)
+            }
         }
     }
 }
 
+// Reuse your existing TopicCard — no changes needed
 @Composable
 fun TopicCard(topic: Topic, modifier: Modifier = Modifier) {
     Card {
@@ -99,8 +236,7 @@ fun TopicCard(topic: Topic, modifier: Modifier = Modifier) {
                     painter = painterResource(id = topic.imageRes),
                     contentDescription = null,
                     modifier = modifier
-                        .size(width = 68.dp, height = 68.dp)
-                        .aspectRatio(1f),
+                        .size(width = 68.dp, height = 68.dp),
                     contentScale = ContentScale.Crop
                 )
             }
@@ -120,31 +256,15 @@ fun TopicCard(topic: Topic, modifier: Modifier = Modifier) {
                     Icon(
                         painter = painterResource(R.drawable.ic_grain),
                         contentDescription = null,
-                        modifier = Modifier
-                            .padding(start = dimensionResource(R.dimen.padding_medium))
+                        modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_medium))
                     )
                     Text(
-                        text = topic.availableCourses.toString(),
+                        text = "${topic.availableCourses} yrs",
                         style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_small))
                     )
                 }
             }
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun TopicPreview() {
-    CoursesTheme {
-        val topic = Topic(R.string.photography, 321, R.drawable.photography)
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            TopicCard(topic = topic)
         }
     }
 }
